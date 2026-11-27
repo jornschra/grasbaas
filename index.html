@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="nl" class="intro-lock">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>De Grasbaas · Robotmaaiers van Husqvarna, vakkundig geïnstalleerd</title>
+  <meta name="description" content="De Grasbaas levert, installeert en onderhoudt Husqvarna Automower® robotmaaiers. Persoonlijk advies, installatie op locatie en service het hele jaar." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cdefs%3E%3CclipPath id="c"%3E%3Ccircle cx="50" cy="48" r="46"/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx="50" cy="48" r="46" fill="%2385C441"/%3E%3Cg fill="%23000" clip-path="url%28%23c%29"%3E%3Cpath d="M0 89h100v11H0z"/%3E%3Cpath d="M22.5 38.5C30 47 38 62 44.5 96L31 96C31 72 28 52 22.5 38.5Z"/%3E%3Cpath d="M41.5 53.5C33 56 22 63 10 75L16 81C24 69 32 60 41.5 53.5Z"/%3E%3Cpath d="M70 25.5C58 40 49 62 46.5 96L59.5 96C58 70 62 46 70 25.5Z"/%3E%3Cpath d="M69 51.5C76 56 84 66 90 80L82 96L76 96C77 79 75 63 69 51.5Z"/%3E%3Cpath d="M67.5 70.5C62 75 59 82 58 96L62.5 96C62.5 86 64 77 67.5 70.5Z"/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Lexend:wght@300..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+
+  <!-- ============ INTRO: robotmaaier maait het scherm ============ -->
+  <div id="intro" aria-hidden="true">
+    <canvas id="intro-canvas"></canvas>
+    <div class="intro-brand">
+      <svg class="intro-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lc-intro"><circle cx="50" cy="48" r="46"/></clipPath></defs><circle cx="50" cy="48" r="46" fill="#85C441"/><g fill="#000" clip-path="url(#lc-intro)"><path d="M0 89h100v11H0z"/><path d="M22.5 38.5C30 47 38 62 44.5 96L31 96C31 72 28 52 22.5 38.5Z"/><path d="M41.5 53.5C33 56 22 63 10 75L16 81C24 69 32 60 41.5 53.5Z"/><path d="M70 25.5C58 40 49 62 46.5 96L59.5 96C58 70 62 46 70 25.5Z"/><path d="M69 51.5C76 56 84 66 90 80L82 96L76 96C77 79 75 63 69 51.5Z"/><path d="M67.5 70.5C62 75 59 82 58 96L62.5 96C62.5 86 64 77 67.5 70.5Z"/></g></svg>
+      <strong class="wordmark">De Grasbaas</strong>
+      <span class="intro-sub">Uw robotmaaier specialist</span>
+    </div>
+    <button class="intro-skip" type="button">Overslaan</button>
+  </div>
+
+  <!-- ============ NAVIGATIE ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top" aria-label="De Grasbaas, naar boven">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lc-nav"><circle cx="50" cy="48" r="46"/></clipPath></defs><circle cx="50" cy="48" r="46" fill="#85C441"/><g fill="#000" clip-path="url(#lc-nav)"><path d="M0 89h100v11H0z"/><path d="M22.5 38.5C30 47 38 62 44.5 96L31 96C31 72 28 52 22.5 38.5Z"/><path d="M41.5 53.5C33 56 22 63 10 75L16 81C24 69 32 60 41.5 53.5Z"/><path d="M70 25.5C58 40 49 62 46.5 96L59.5 96C58 70 62 46 70 25.5Z"/><path d="M69 51.5C76 56 84 66 90 80L82 96L76 96C77 79 75 63 69 51.5Z"/><path d="M67.5 70.5C62 75 59 82 58 96L62.5 96C62.5 86 64 77 67.5 70.5Z"/></g></svg>
+        <span class="wordmark">De Grasbaas</span>
+      </a>
+      <nav class="nav-links" aria-label="Hoofdmenu">
+        <a href="#voordelen">Waarom</a>
+        <a href="#werkwijze">Werkwijze</a>
+        <a href="#modellen">Modellen</a>
+        <a href="#advies">Advies</a>
+        <a href="#service">Service</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-sm btn-primary nav-cta" href="#contact">Gratis advies</a>
+      <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ SHOWCASE (scroll-gestuurde 3D) ============ -->
+    <section class="showcase" id="showcase" aria-label="De robotmaaier">
+      <div class="showcase-sticky">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div class="showcase-glow" aria-hidden="true"></div>
+
+        <div class="stage stage-hero" data-from="0" data-to="0.14">
+          <h1 class="hero-title"><span>Uw robotmaaier</span> <span>specialist</span></h1>
+          <div class="hero-side">
+            <p class="hero-sub">Altijd een perfect gazon, zonder moeite. Wij kiezen, installeren en onderhouden uw Husqvarna Automower®.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#contact">Vraag een offerte op maat aan</a>
+              <a class="btn btn-link" href="#modellen">Bekijk modellen <span aria-hidden="true">›</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage stage-left" data-from="0.24" data-to="0.47">
+          <p class="eyebrow eyebrow-green">Draadloos</p>
+          <h2>Geen draad.<br />Wel grenzen.</h2>
+          <p>Met EPOS™-satellietnavigatie tekent u de maaigrens gewoon in de app. Bloemperken, vijver of moestuin? Die sluit u met één veeg uit. Op de centimeter nauwkeurig.</p>
+        </div>
+
+        <div class="stage stage-right" data-from="0.52" data-to="0.72">
+          <p class="eyebrow eyebrow-green">Fluisterstil</p>
+          <h2>Zo stil,<br />u hoort hem niet.</h2>
+          <p>Elektrisch, zonder uitlaatgassen en zo zacht dat hij ’s avonds kan maaien terwijl u buiten zit. De buren merken alleen het gazon.</p>
+        </div>
+
+        <div class="stage stage-left" data-from="0.78" data-to="1.01">
+          <p class="eyebrow eyebrow-green">All-wheel drive</p>
+          <h2>Heuvel? <br />Geen probleem.</h2>
+          <p>De AWD-modellen klimmen tegen hellingen tot 70%. Dijken, taluds en glooiende tuinen worden net zo strak als een voetbalveld.</p>
+        </div>
+
+        <div class="showcase-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="statement" aria-label="Onze belofte">
+      <p class="reveal-words">Een mooi gazon hoort geen klus te zijn. Daarom kiest De Grasbaas de juiste robotmaaier voor uw tuin, installeren we hem tot in de kleinste hoek en houden we hem jaar na jaar in topconditie. U hoeft alleen nog maar te genieten.</p>
+    </section>
+
+    <!-- ============ CIJFERS ============ -->
+    <section class="stats" aria-label="In cijfers">
+      <div class="stat"><strong data-count="0">0</strong><span>minuten maaien per week<br />voor u</span></div>
+      <div class="stat"><strong><span data-count="70">0</span>%</strong><span>maximale helling<br />met AWD</span></div>
+      <div class="stat"><strong><span data-count="5000" data-format="nl">0</span> m²</strong><span>gazon per maaier<br />bij de grootste modellen</span></div>
+      <div class="stat"><strong><span data-count="1">0</span> dag</strong><span>van installatie tot<br />eerste maaibeurt</span></div>
+    </section>
+
+    <!-- ============ VOORDELEN (bento) ============ -->
+    <section class="section light" id="voordelen">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Waarom De Grasbaas</p>
+          <h2 class="display">Alles geregeld.<br /><span class="muted">Van advies tot winterbeurt.</span></h2>
+        </header>
+
+        <div class="bento">
+          <article class="card card-xl card-dark reveal">
+            <div class="card-copy">
+              <p class="eyebrow eyebrow-green">Automower® Connect</p>
+              <h3>Uw tuin in uw broekzak.</h3>
+              <p>Starten, pauzeren, maaischema’s en zones aanpassen. Alles vanuit de app, waar u ook bent.</p>
+            </div>
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="phone-top"><span>09:41</span><span class="dot"></span></div>
+                <p class="phone-label">Achtertuin</p>
+                <p class="phone-status"><i></i>Aan het maaien</p>
+                <div class="phone-map">
+                  <svg viewBox="0 0 200 140">
+                    <path class="map-zone" d="M18 30 Q20 10 60 14 L150 10 Q188 12 186 50 L182 110 Q178 132 140 128 L40 130 Q14 128 16 96 Z" />
+                    <ellipse class="map-ex" cx="140" cy="44" rx="22" ry="14" />
+                    <path class="map-path" d="M30 30 H170 M170 46 H30 M30 62 H170 M170 78 H30 M30 94 H170 M170 110 H30" />
+                    <circle class="map-bot" r="5" />
+                  </svg>
+                </div>
+                <div class="phone-row"><span>Accu</span><b>78%</b></div>
+                <div class="phone-bar"><span style="width:78%"></span></div>
+                <div class="phone-row"><span>Volgende sessie</span><b>Vandaag 18:00</b></div>
+                <div class="phone-btns"><span>Pauze</span><span class="on">Park</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-tall reveal">
+            <div class="icon-xl" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 60S14 40 14 26a18 18 0 0 1 36 0c0 14-18 34-18 34Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            </div>
+            <h3>Diefstal&shy;beveiliging</h3>
+            <p>GPS-tracking, pincode en alarm. Wordt de maaier opgetild, dan krijgt u direct een melding.</p>
+          </article>
+
+          <article class="card reveal">
+            <p class="big-num">24/7</p>
+            <h3>Maait wanneer het past</h3>
+            <p>Dag of nacht, regen of zon. Eigen maaischema per zone.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-xl" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M10 50c6-18 12-28 20-34M22 50c4-14 10-24 16-30M34 50c4-10 8-18 14-24M46 50c2-6 4-10 8-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Gezonder gras</h3>
+            <p>Mulchen: fijne grassnippers voeden het gazon. Dichter, groener, minder mos.</p>
+          </article>
+
+          <article class="card card-wide card-green reveal">
+            <div class="card-copy">
+              <p class="eyebrow">Installatie op locatie</p>
+              <h3>Wij leggen alles aan. U drukt op start.</h3>
+              <p>Begrenzing, laadstation, zones en doorgangen: onze monteur zet alles op en legt u de app stap voor stap uit.</p>
+            </div>
+            <div class="install-visual" aria-hidden="true">
+              <svg viewBox="0 0 260 150">
+                <path class="iv-lawn" d="M10 30 Q12 8 50 10 L210 8 Q250 10 248 46 L244 120 Q240 142 204 140 L46 142 Q12 140 12 110 Z" />
+                <path class="iv-wire" d="M20 34 Q22 18 52 20 L206 18 Q238 20 236 48 L232 116 Q228 130 202 130 L50 132 Q22 130 22 108 Z" />
+                <rect class="iv-dock" x="26" y="64" width="18" height="22" rx="4" />
+                <circle class="iv-tree" cx="170" cy="78" r="18" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-xl" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M38 8 24 34h12l-6 22 20-30H38l6-18Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Zuinig</h3>
+            <p>Een paar euro stroom per maand. Geen benzine, geen olie.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WERKWIJZE (horizontaal, scroll-gestuurd) ============ -->
+    <section class="process" id="werkwijze" aria-label="Werkwijze">
+      <div class="process-sticky">
+        <header class="process-head">
+          <p class="eyebrow eyebrow-green">Werkwijze</p>
+          <h2 class="display">In vier stappen<br />naar een strak gazon.</h2>
+        </header>
+        <div class="process-track">
+          <article class="step">
+            <span class="step-n">01</span>
+            <h3>Advies aan huis</h3>
+            <p>We bekijken uw tuin: oppervlak, hellingen, obstakels en doorgangen. U krijgt een helder advies en een offerte zonder verrassingen.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">02</span>
+            <h3>Installatie</h3>
+            <p>Op de afgesproken dag plaatsen we het laadstation en leggen we de begrenzing aan, of zetten we de satellietnavigatie op voor een draadloze tuin.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">03</span>
+            <h3>Uitleg &amp; app</h3>
+            <p>We koppelen de maaier aan uw telefoon, stellen maaischema’s en zones in en laten zien hoe alles werkt.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">04</span>
+            <h3>Service jaarrond</h3>
+            <p>Messen wisselen, software-updates, onderhoud en winterstalling. Eén vast aanspreekpunt, elk seizoen.</p>
+          </article>
+        </div>
+        <div class="process-bar" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ MODELLEN ============ -->
+    <section class="section light" id="modellen">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Modellen</p>
+          <h2 class="display">Kies uw maaier.</h2>
+          <p class="lead">Een selectie uit het Husqvarna Automower®-assortiment. Twijfelt u? Gebruik de keuzehulp hieronder of vraag ons om advies.</p>
+        </header>
+        <div class="chips" role="tablist" aria-label="Filter modellen">
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Alle</button>
+          <button class="chip" data-filter="draadloos" role="tab" aria-selected="false">Draadloos (EPOS™)</button>
+          <button class="chip" data-filter="draad" role="tab" aria-selected="false">Met begrenzingsdraad</button>
+          <button class="chip" data-filter="awd" role="tab" aria-selected="false">Hellingen</button>
+        </div>
+      </div>
+      <div class="rail" id="model-rail" tabindex="0" aria-label="Modellen"></div>
+      <div class="wrap rail-nav">
+        <p class="fineprint">Specificaties zijn indicatief. Wij adviseren altijd op basis van uw tuin.</p>
+        <div>
+          <button class="round-btn" data-rail="-1" aria-label="Vorige">‹</button>
+          <button class="round-btn" data-rail="1" aria-label="Volgende">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KEUZEHULP ============ -->
+    <section class="section dark" id="advies">
+      <div class="wrap advisor">
+        <div class="advisor-form">
+          <p class="eyebrow eyebrow-green">Keuzehulp</p>
+          <h2 class="display">Welke maaier<br />past bij uw tuin?</h2>
+
+          <label class="field">
+            <span class="field-top"><span>Oppervlakte gazon</span><output id="out-area">800 m²</output></span>
+            <input id="in-area" type="range" min="100" max="5000" step="50" value="800" />
+          </label>
+
+          <div class="field">
+            <span class="field-top"><span>Steilste helling</span></span>
+            <div class="seg" data-name="slope">
+              <button class="is-active" data-v="20">Vlak</button>
+              <button data-v="40">Licht glooiend</button>
+              <button data-v="50">Heuvelachtig</button>
+              <button data-v="70">Steil talud</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-top"><span>Complexiteit van de tuin</span></span>
+            <div class="seg" data-name="complex">
+              <button class="is-active" data-v="1">Eenvoudig</button>
+              <button data-v="2">Enkele obstakels</button>
+              <button data-v="3">Meerdere zones</button>
+            </div>
+          </div>
+
+          <label class="toggle">
+            <input id="in-wireless" type="checkbox" />
+            <span class="toggle-ui"></span>
+            <span>Liever geen begrenzingsdraad (draadloos)</span>
+          </label>
+        </div>
+
+        <aside class="advisor-result" aria-live="polite">
+          <canvas id="advisor-canvas" width="520" height="300" aria-hidden="true"></canvas>
+          <p class="eyebrow">Ons advies</p>
+          <h3 id="res-name">Automower® 310 Mark II</h3>
+          <p id="res-why" class="res-why"></p>
+          <dl class="res-specs">
+            <div><dt>Capaciteit</dt><dd id="res-area"></dd></div>
+            <div><dt>Helling</dt><dd id="res-slope"></dd></div>
+            <div><dt>Navigatie</dt><dd id="res-nav"></dd></div>
+          </dl>
+          <a class="btn btn-primary btn-block" href="#contact" id="res-cta">Vraag offerte voor dit model</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ SERVICE ============ -->
+    <section class="section light" id="service">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Service &amp; onderhoud</p>
+          <h2 class="display">Elk seizoen<br /><span class="muted">in topvorm.</span></h2>
+        </header>
+        <div class="services">
+          <article class="svc reveal">
+            <div class="svc-season spring">Voorjaar</div>
+            <h3>Opstartbeurt</h3>
+            <p>Uit de stalling, nieuwe messen, software-update en laadstation weer in de tuin. Klaar voor het eerste gras.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-season summer">Zomer</div>
+            <h3>Hulp op afstand</h3>
+            <p>Storing of vraag? Wij kijken mee en komen waar nodig langs. Snel weer maaien.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-season autumn">Najaar</div>
+            <h3>Onderhoudsbeurt</h3>
+            <p>Grondige reiniging, controle van wielen, motor en accu. Slijtdelen vervangen we direct.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-season winter">Winter</div>
+            <h3>Winterstalling</h3>
+            <p>We halen de maaier op, stallen hem droog en vorstvrij en brengen hem in het voorjaar terug.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section light faq-section" id="faq">
+      <div class="wrap narrow">
+        <header class="section-head">
+          <p class="eyebrow">Veelgestelde vragen</p>
+          <h2 class="display">Goed om te weten.</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>Wat is het verschil tussen draadloos en een begrenzingsdraad?</summary>
+            <p>Een begrenzingsdraad wordt net onder de grasmat gelegd en vertelt de maaier waar het gazon ophoudt. Draadloze modellen met EPOS™ gebruiken satellietnavigatie: u tekent de grenzen in de app en kunt ze altijd aanpassen, zonder te graven.</p>
+          </details>
+          <details>
+            <summary>Kan een robotmaaier tegen regen?</summary>
+            <p>Ja. Husqvarna Automower® maaiers zijn gemaakt om bij elk weer te werken. Met de app of een regensensor kunt u maaien bij regen ook uitstellen.</p>
+          </details>
+          <details>
+            <summary>Is het veilig voor kinderen en huisdieren?</summary>
+            <p>De messen stoppen direct zodra de maaier wordt opgetild of gekanteld, en de maaier keert om bij een botsing. Wel raden we aan om niet te maaien als jonge kinderen of egels in de tuin zijn: plan sessies bijvoorbeeld overdag in plaats van ’s nachts.</p>
+          </details>
+          <details>
+            <summary>Hoe lang duurt de installatie?</summary>
+            <p>Voor de meeste tuinen is de installatie in één dag klaar, inclusief uitleg en het instellen van de app.</p>
+          </details>
+          <details>
+            <summary>Wat gebeurt er met het gemaaide gras?</summary>
+            <p>Niets, en dat is juist goed. De maaier knipt elke keer een klein stukje af. Die fijne snippers verteren snel en werken als natuurlijke meststof (mulchen).</p>
+          </details>
+          <details>
+            <summary>Doen jullie ook onderhoud aan maaiers die elders gekocht zijn?</summary>
+            <p>Neem contact met ons op. In veel gevallen kunnen we ook onderhoud en winterstalling verzorgen voor maaiers die u elders heeft gekocht.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact-bg" aria-hidden="true"></div>
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow-green">Gratis adviesgesprek</p>
+          <h2 class="display">Klaar met maaien?</h2>
+          <p class="lead">Laat uw gegevens achter. We nemen binnen één werkdag contact op om een afspraak bij u thuis te plannen.</p>
+          <ul class="contact-list" id="contact-list"></ul>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="row2">
+            <label class="input"><input name="naam" required autocomplete="name" placeholder=" " /><span>Naam</span></label>
+            <label class="input"><input name="telefoon" type="tel" autocomplete="tel" placeholder=" " /><span>Telefoon</span></label>
+          </div>
+          <label class="input"><input name="email" type="email" required autocomplete="email" placeholder=" " /><span>E-mail</span></label>
+          <div class="row2">
+            <label class="input"><input name="postcode" autocomplete="postal-code" placeholder=" " /><span>Postcode</span></label>
+            <label class="input"><input name="oppervlak" inputmode="numeric" placeholder=" " /><span>Gazon (m²)</span></label>
+          </div>
+          <label class="input"><textarea name="bericht" rows="4" placeholder=" "></textarea><span>Vertel iets over uw tuin</span></label>
+          <button class="btn btn-primary btn-block" type="submit">Verstuur aanvraag</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="#top">
+          <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lc-foot"><circle cx="50" cy="48" r="46"/></clipPath></defs><circle cx="50" cy="48" r="46" fill="#85C441"/><g fill="#000" clip-path="url(#lc-foot)"><path d="M0 89h100v11H0z"/><path d="M22.5 38.5C30 47 38 62 44.5 96L31 96C31 72 28 52 22.5 38.5Z"/><path d="M41.5 53.5C33 56 22 63 10 75L16 81C24 69 32 60 41.5 53.5Z"/><path d="M70 25.5C58 40 49 62 46.5 96L59.5 96C58 70 62 46 70 25.5Z"/><path d="M69 51.5C76 56 84 66 90 80L82 96L76 96C77 79 75 63 69 51.5Z"/><path d="M67.5 70.5C62 75 59 82 58 96L62.5 96C62.5 86 64 77 67.5 70.5Z"/></g></svg>
+          <span class="wordmark">De Grasbaas</span>
+        </a>
+        <p class="muted small">Robotmaaiers: advies, installatie en service.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#modellen">Modellen</a>
+        <a href="#advies">Keuzehulp</a>
+        <a href="#service">Service</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="muted small footer-legal" id="footer-legal"></p>
+    </div>
+    <p class="wrap muted tiny">Husqvarna en Automower zijn handelsmerken van Husqvarna AB. De Grasbaas is een zelfstandig bedrijf.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
